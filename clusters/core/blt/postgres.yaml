@@ -36,9 +36,11 @@ spec:
   resources:
     requests:
       cpu: 250m
-      memory: 512Mi
-    limits:
       memory: 1Gi
+    limits:
+      # 1Gi was too tight: a CHECKPOINT on a replica catching up OOM-killed
+      # it (2026-11-23), and the primary idles at about 650Mi.
+      memory: 2Gi
   bootstrap:
     initdb:
       database: blt
